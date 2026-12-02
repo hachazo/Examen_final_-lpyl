@@ -1,4 +1,6 @@
 <?php
+
+//
 //require_once __DIR__ . '/includes/inicializar.php';
 
 if (!empty($_SESSION['usuario_id'])) {
@@ -114,4 +116,4 @@ require_once __DIR__ . '/includes/cabecera.php';
     </form>
 </div>
 
-//<?php require_once __DIR__ . '/includes/pie.php'; ?>
+<?php require_once __DIR__ . '/includes/pie.php'; ?> 
