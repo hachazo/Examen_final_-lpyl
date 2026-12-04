@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\workflow-recorrido-jugador-20261204-140117\\candidate.json",
+    "sha256": "135624ec3ee8839afd5cc918839cc41d2f0280cd60c1b9b163a9c58a1b026f85",
+    "bytes": 5951
+  },
+  "artifact": {
+    "path": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\workflow-recorrido-jugador-20261204-140117\\recorrido-jugador.html"
+  },
+  "gates": {
+    "validate": "fail",
+    "deliver": "not-run",
+    "check": "not-run",
+    "browser-check": "not-run"
+  },
+  "failedStage": "validate",
+  "diagnostics": [
+    {
+      "code": "workflow/explicit-pin-conflict",
+      "severity": "error",
+      "message": "Workflow edge \"fin-redirect\" has explicit geometry that violates explicit route-route crossing.",
+      "subject": {
+        "diagramType": "workflow",
+        "edge": "fin-redirect",
+        "from": "finalizar",
+        "to": "resultado"
+      },
+      "evidence": {
+        "invariant": "explicit route-route crossing",
+        "conflictingPins": [
+          {
+            "edge": "fin-redirect",
+            "field": "route",
+            "path": "/edges/10/route",
+            "value": "bottom-channel"
+          },
+          {
+            "edge": "fin-redirect",
+            "field": "fromSide",
+            "path": "/edges/10/fromSide",
+            "value": "bottom"
+          },
+          {
+            "edge": "fin-redirect",
+            "field": "toSide",
+            "path": "/edges/10/toSide",
+            "value": "bottom"
+          }
+        ],
+        "point": [
+          1109.6,
+          170
+        ],
+        "segmentIndex": 2,
+        "otherSegmentIndex": 3,
+        "routeSegments": [
+          {
+            "edge": "fin-redirect",
+            "from": [
+              1109.6,
+              304
+            ],
+            "to": [
+              1109.6,
+              146
+            ]
+          },
+          {
+            "edge": "retomar",
+            "from": [
+              1204,
+              170
+            ],
+            "to": [
+              947.6,
+              170
+            ]
+          }
+        ],
+        "sourceRouteSegments": [
+          {
+            "edge": "fin-redirect",
+            "from": [
+              1109.6,
+              304
+            ],
+            "to": [
+              1109.6,
+              146
+            ]
+          },
+          {
+            "edge": "retomar",
+            "from": [
+              1204,
+              170
+            ],
+            "to": [
+              947.6,
+              170
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\workflow-recorrido-jugador-20261204-140117\\review-4\\recorrido-jugador.finalize.json",
+    "summaryReceipt": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\workflow-recorrido-jugador-20261204-140117\\review-4\\recorrido-jugador.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-04T17:03:15.083Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3173,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "nextAction": {
+    "action": "edit-in-place",
+    "candidate": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\workflow-recorrido-jugador-20261204-140117\\candidate.json",
+    "constraint": "Preserve unaffected semantics and geometry; apply each diagnostic's supportedFixes, or the fix its message names, and do not replace the whole candidate.",
+    "then": "finalize-once"
+  }
+}

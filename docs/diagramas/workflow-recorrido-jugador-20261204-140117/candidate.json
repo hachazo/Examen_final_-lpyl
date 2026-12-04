@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Recorrido del jugador",
+    "subtitle": "Del login al resultado, con los saltos AJAX que evitan recargar la página.",
+    "locale": "es",
+    "output": ".archify/workflow-recorrido-jugador-20261204-140117/recorrido-jugador.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/hachazo/copia_eliminar.git",
+      "provider": "github",
+      "revision": "eb06774abbc9a6cec6347ce683d2e4a0640bd6bc"
+    },
+    "views": [
+      {
+        "id": "partida",
+        "label": "Juego en curso",
+        "focus": ["jugar", "intento"],
+        "note": "Cada número se envía por fetch; la respuesta trae pistas y estado."
+      },
+      {
+        "id": "salidas",
+        "label": "Cómo termina",
+        "focus": ["intento", "interrumpir", "finalizar", "resultado"],
+        "note": "Tres caminos a resultado o de vuelta a inicio."
+      }
+    ]
+  },
+  "lanes": [
+    { "id": "ui", "label": "Navegador (páginas HTML)" },
+    { "id": "srv", "label": "Servidor PHP (endpoints AJAX)" }
+  ],
+  "mainPath": ["index", "bienvenida", "inicio", "nueva_partida", "jugar", "intento", "resultado"],
+  "nodes": [
+    { "id": "index", "lane": "ui", "col": 0, "type": "frontend", "label": "index.php", "sublabel": "Login + cookie «recordar»", "icon": "start", "sources": [{ "path": "index.php", "line": 1, "label": "inicio de sesión" }] },
+    { "id": "bienvenida", "lane": "ui", "col": 1, "type": "frontend", "label": "bienvenida.php", "sublabel": "Saludo + última partida", "sources": [{ "path": "bienvenida.php", "line": 13, "label": "última partida" }] },
+    { "id": "inicio", "lane": "ui", "col": 2, "type": "frontend", "label": "inicio.php", "sublabel": "Pendientes + estadísticas", "sources": [{ "path": "inicio.php", "line": 17, "label": "pendientes y estadísticas" }] },
+    { "id": "nueva_partida", "lane": "ui", "col": 3, "type": "frontend", "label": "nueva_partida.php", "sublabel": "Elige nivel; el servidor crea X", "sources": [{ "path": "nueva_partida.php", "line": 30, "label": "Partida::crear" }] },
+    { "id": "jugar", "lane": "ui", "col": 4, "type": "frontend", "label": "jugar.php", "sublabel": "Intentos + pistas + arriesgados", "tag": "sin recargar", "sources": [{ "path": "js/juego.js", "line": 47, "label": "fetch de intento" }] },
+    { "id": "resultado", "lane": "ui", "col": 5, "type": "frontend", "label": "resultado.php", "sublabel": "Resultado + ranking del nivel", "icon": "flag", "sources": [{ "path": "resultado.php", "line": 16, "label": "muestra resultado y ranking" }] },
+    { "id": "finalizar", "lane": "srv", "col": 2, "type": "backend", "label": "finalizar.php", "sublabel": "Concluir pendiente (no_acerto)", "sources": [{ "path": "ajax/finalizar.php", "line": 44, "label": "concluye la partida" }] },
+    { "id": "interrumpir", "lane": "srv", "col": 3, "type": "backend", "label": "interrumpir.php", "sublabel": "Pausa el reloj (máx. 3)", "sources": [{ "path": "ajax/interrumpir.php", "line": 45, "label": "interrumpe la partida" }] },
+    { "id": "intento", "lane": "srv", "col": 4, "type": "backend", "label": "intento.php", "sublabel": "Valida, guarda y da pistas", "sources": [{ "path": "ajax/intento.php", "line": 45, "label": "registra el intento" }] }
+  ],
+  "edges": [
+    { "id": "login", "from": "index", "to": "bienvenida", "label": "login correcto", "variant": "emphasis", "role": "main" },
+    { "id": "entrar", "from": "bienvenida", "to": "inicio", "role": "main" },
+    { "id": "nueva", "from": "inicio", "to": "nueva_partida", "label": "nueva partida", "role": "main" },
+    { "id": "crear", "from": "nueva_partida", "to": "jugar", "label": "servidor crea X", "role": "main" },
+    { "id": "enviar", "from": "jugar", "to": "intento", "label": "número (fetch)", "variant": "emphasis", "role": "main", "fromSide": "bottom", "toSide": "top" },
+    { "id": "terminar", "from": "intento", "to": "resultado", "label": "terminó → redirect", "role": "main" },
+    { "id": "retomar", "from": "inicio", "to": "jugar", "label": "retomar pendiente", "role": "branch", "route": "up-channel", "fromSide": "top", "toSide": "top" },
+    { "id": "pausar", "from": "jugar", "to": "interrumpir", "label": "Interrumpir", "role": "branch" },
+    { "id": "volver", "from": "interrumpir", "to": "inicio", "label": "redirige a inicio", "role": "return" },
+    { "id": "concluir", "from": "inicio", "to": "finalizar", "label": "Concluir", "role": "branch" },
+    { "id": "fin-redirect", "from": "finalizar", "to": "resultado", "label": "redirige a resultado", "role": "return" }
+  ],
+  "semanticChecks": {
+    "allowedRoots": ["index"],
+    "allowedTerminals": ["resultado"]
+  },
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Páginas y permisos",
+      "items": [
+        "index, registro y logout son públicos; el resto pide sesión iniciada.",
+        "Cada endpoint AJAX valida sesión, token CSRF y que la partida pertenezca al jugador."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "AJAX sin recargar",
+      "items": [
+        "La respuesta de intento.php trae pistas, intentos y números arriesgados en JSON: la página no se recarga mientras se juega.",
+        "El número secreto X viaja al navegador solo cuando la partida termina."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Cómo termina una partida",
+      "items": [
+        "Interrumpir pausa el reloj: máximo 3 partidas interrumpidas a la vez.",
+        "Concluir da la partida por perdida («no adivinó»).",
+        "Sin actividad durante 10 días la partida se da por perdida automáticamente."
+      ]
+    }
+  ]
+}

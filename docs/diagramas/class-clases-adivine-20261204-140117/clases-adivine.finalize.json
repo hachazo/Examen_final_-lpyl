@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "class",
+  "quality": "showcase",
+  "startedAt": "2026-12-04T17:09:45.359Z",
+  "specification": {
+    "path": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\class-clases-adivine-20261204-140117\\candidate.json",
+    "sha256": "0ab4bae884fa5b7e6237aa1027c534ddfb1d421ede059da78c9b1e38c8062348",
+    "bytes": 11472
+  },
+  "artifact": {
+    "path": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\class-clases-adivine-20261204-140117\\clases-adivine.html"
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "E:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\asus\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "class",
+        "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\class-clases-adivine-20261204-140117\\candidate.json",
+        "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\class-clases-adivine-20261204-140117\\clases-adivine.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "c2bd1cf2-824d-492d-95e3-6bac4e0c9f7c",
+        "stage": "render",
+        "type": "class",
+        "input": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\class-clases-adivine-20261204-140117\\candidate.json",
+        "output": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\class-clases-adivine-20261204-140117\\clases-adivine.html",
+        "error": "Class diagram validation failed:\n- [composition/proper-crossing] showcase class relationships[1] id \"estadisticas_partida\" \"estadisticas\" -> \"partida\" crosses relationships[3] id \"pais_conexion\" \"pais\" -> \"conexion\" at [814.5, 223] (segments 1 and 0) — move the types so unrelated relationships use separate corridors.",
+        "diagnostics": [
+          {
+            "code": "composition/proper-crossing",
+            "severity": "error",
+            "message": "[composition/proper-crossing] showcase class relationships[1] id \"estadisticas_partida\" \"estadisticas\" -> \"partida\" crosses relationships[3] id \"pais_conexion\" \"pais\" -> \"conexion\" at [814.5, 223] (segments 1 and 0) — move the types so unrelated relationships use separate corridors.",
+            "subject": {
+              "diagramType": "class",
+              "collection": "relationships",
+              "index": 1,
+              "id": "estadisticas_partida",
+              "from": "estadisticas",
+              "to": "partida"
+            },
+            "evidence": {
+              "otherRelationship": {
+                "diagramType": "class",
+                "collection": "relationships",
+                "index": 3,
+                "id": "pais_conexion",
+                "from": "pais",
+                "to": "conexion"
+              },
+              "point": [
+                814.5,
+                223
+              ],
+              "segmentIndex": 1,
+              "otherSegmentIndex": 0
+            },
+            "supportedFixes": [
+              "move the types so unrelated relationships use separate corridors"
+            ]
+          }
+        ],
+        "provenance": "absent",
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "composition/proper-crossing",
+      "severity": "error",
+      "message": "[composition/proper-crossing] showcase class relationships[1] id \"estadisticas_partida\" \"estadisticas\" -> \"partida\" crosses relationships[3] id \"pais_conexion\" \"pais\" -> \"conexion\" at [814.5, 223] (segments 1 and 0) — move the types so unrelated relationships use separate corridors.",
+      "subject": {
+        "diagramType": "class",
+        "collection": "relationships",
+        "index": 1,
+        "id": "estadisticas_partida",
+        "from": "estadisticas",
+        "to": "partida"
+      },
+      "evidence": {
+        "otherRelationship": {
+          "diagramType": "class",
+          "collection": "relationships",
+          "index": 3,
+          "id": "pais_conexion",
+          "from": "pais",
+          "to": "conexion"
+        },
+        "point": [
+          814.5,
+          223
+        ],
+        "segmentIndex": 1,
+        "otherSegmentIndex": 0
+      },
+      "supportedFixes": [
+        "move the types so unrelated relationships use separate corridors"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\class-clases-adivine-20261204-140117\\clases-adivine.finalize.json",
+    "summaryReceipt": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\class-clases-adivine-20261204-140117\\clases-adivine.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-12-04T17:09:47.299Z",
+  "durationMs": 1940,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-04T17:03:15.083Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

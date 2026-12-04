@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e54d1de3-f52c-45d5-a17b-c0d0f325bb9f",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\workflow-recorrido-jugador-20261204-140117\\candidate.json",
+  "output": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\workflow-recorrido-jugador-20261204-140117\\recorrido-jugador.html",
+  "specification": {
+    "sha256": "87fb1ebac30fb7a4455d59891b7cd4cafdf6fdb8682d12ee11212a4ac32e9a12",
+    "bytes": 5673
+  },
+  "artifact": {
+    "sha256": "a432bb68dc2e1e23fd520167cb8a286a2c14d00558a45457cb20eaa8ec6160c1",
+    "bytes": 949151
+  }
+}

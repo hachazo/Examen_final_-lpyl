@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "472dcf53-4c1f-43f4-87db-8e31f0b89aa8",
+  "status": "current",
+  "command": "deliver",
+  "type": "class",
+  "input": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\class-clases-adivine-20261204-140117\\candidate.json",
+  "output": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\class-clases-adivine-20261204-140117\\clases-adivine.html",
+  "specification": {
+    "sha256": "7c89781c6d0a1aca2ee18d0b8be2bd2312247f5a8fd4fb5bd01030e6fd49f3a3",
+    "bytes": 11472
+  },
+  "artifact": {
+    "sha256": "f14ceb437f758537c6cb410f1c350baaa2d8d70307b362408a2c68bf978c6079",
+    "bytes": 989454
+  }
+}

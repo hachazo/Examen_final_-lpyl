@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\workflow-recorrido-jugador-20261204-140117\\candidate.json",
+    "sha256": "5bc39294440ea911e0bf3afcaedebde084a23adac34044ccb152c1c40418944f",
+    "bytes": 5882
+  },
+  "artifact": {
+    "path": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\workflow-recorrido-jugador-20261204-140117\\recorrido-jugador.html"
+  },
+  "gates": {
+    "validate": "fail",
+    "deliver": "not-run",
+    "check": "not-run",
+    "browser-check": "not-run"
+  },
+  "failedStage": "validate",
+  "diagnostics": [
+    {
+      "code": "composition/proper-crossing",
+      "severity": "error",
+      "message": "[composition/proper-crossing] showcase workflow edges[5] id \"terminar\" \"intento\" -> \"resultado\" crosses edges[6] id \"retomar\" \"inicio\" -> \"jugar\" at [1085.6, 170] (segments 1 and 3) — adjust route/via, bias, or channel coordinates so the edges use separate lane corridors.",
+      "subject": {
+        "diagramType": "workflow",
+        "collection": "edges",
+        "index": 5,
+        "id": "terminar",
+        "from": "intento",
+        "to": "resultado"
+      },
+      "evidence": {
+        "otherRelationship": {
+          "diagramType": "workflow",
+          "collection": "edges",
+          "index": 6,
+          "id": "retomar",
+          "from": "inicio",
+          "to": "jugar"
+        },
+        "point": [
+          1085.6,
+          170.00000000000003
+        ],
+        "segmentIndex": 1,
+        "otherSegmentIndex": 3
+      },
+      "supportedFixes": [
+        "adjust route/via, bias, or channel coordinates so the edges use separate lane corridors"
+      ]
+    },
+    {
+      "code": "composition/proper-crossing",
+      "severity": "error",
+      "message": "[composition/proper-crossing] showcase workflow edges[6] id \"retomar\" \"inicio\" -> \"jugar\" crosses edges[10] id \"fin-redirect\" \"finalizar\" -> \"resultado\" at [1109.6, 170] (segments 3 and 2) — adjust route/via, bias, or channel coordinates so the edges use separate lane corridors.",
+      "subject": {
+        "diagramType": "workflow",
+        "collection": "edges",
+        "index": 6,
+        "id": "retomar",
+        "from": "inicio",
+        "to": "jugar"
+      },
+      "evidence": {
+        "otherRelationship": {
+          "diagramType": "workflow",
+          "collection": "edges",
+          "index": 10,
+          "id": "fin-redirect",
+          "from": "finalizar",
+          "to": "resultado"
+        },
+        "point": [
+          1109.6000000000001,
+          170
+        ],
+        "segmentIndex": 3,
+        "otherSegmentIndex": 2
+      },
+      "supportedFixes": [
+        "adjust route/via, bias, or channel coordinates so the edges use separate lane corridors"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 2,
+    "shown": 2,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\workflow-recorrido-jugador-20261204-140117\\review-5\\recorrido-jugador.finalize.json",
+    "summaryReceipt": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\workflow-recorrido-jugador-20261204-140117\\review-5\\recorrido-jugador.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-04T17:03:15.083Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2443,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "nextAction": {
+    "action": "edit-in-place",
+    "candidate": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\workflow-recorrido-jugador-20261204-140117\\candidate.json",
+    "constraint": "Preserve unaffected semantics and geometry; apply each diagnostic's supportedFixes, or the fix its message names, and do not replace the whole candidate.",
+    "then": "finalize-once"
+  }
+}

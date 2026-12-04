@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\workflow-recorrido-jugador-20261204-140117\\candidate.json",
+    "sha256": "87fb1ebac30fb7a4455d59891b7cd4cafdf6fdb8682d12ee11212a4ac32e9a12",
+    "bytes": 5673
+  },
+  "artifact": {
+    "path": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\workflow-recorrido-jugador-20261204-140117\\recorrido-jugador.html",
+    "sha256": "a432bb68dc2e1e23fd520167cb8a286a2c14d00558a45457cb20eaa8ec6160c1",
+    "bytes": 949151
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\workflow-recorrido-jugador-20261204-140117\\review-6\\recorrido-jugador.finalize.json",
+    "summaryReceipt": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\workflow-recorrido-jugador-20261204-140117\\review-6\\recorrido-jugador.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\workflow-recorrido-jugador-20261204-140117\\review-6\\recorrido-jugador.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "eb06774abbc9a6cec6347ce683d2e4a0640bd6bc",
+    "count": 9
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-04T17:03:15.083Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 7195,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

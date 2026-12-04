@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "class",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\class-clases-adivine-20261204-140117\\candidate.json",
+    "sha256": "7c89781c6d0a1aca2ee18d0b8be2bd2312247f5a8fd4fb5bd01030e6fd49f3a3",
+    "bytes": 11472
+  },
+  "artifact": {
+    "path": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\class-clases-adivine-20261204-140117\\clases-adivine.html",
+    "sha256": "f14ceb437f758537c6cb410f1c350baaa2d8d70307b362408a2c68bf978c6079",
+    "bytes": 989454
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\class-clases-adivine-20261204-140117\\review-2\\clases-adivine.finalize.json",
+    "summaryReceipt": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\class-clases-adivine-20261204-140117\\review-2\\clases-adivine.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\class-clases-adivine-20261204-140117\\review-2\\clases-adivine.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "eb06774abbc9a6cec6347ce683d2e4a0640bd6bc",
+    "count": 8
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-04T17:03:15.083Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 7846,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

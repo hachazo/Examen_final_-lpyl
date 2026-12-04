@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "class",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\class-clases-adivine-20261204-140117\\candidate.json",
+    "sha256": "0ab4bae884fa5b7e6237aa1027c534ddfb1d421ede059da78c9b1e38c8062348",
+    "bytes": 11472
+  },
+  "artifact": {
+    "path": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\class-clases-adivine-20261204-140117\\clases-adivine.html"
+  },
+  "gates": {
+    "validate": "fail",
+    "deliver": "not-run",
+    "check": "not-run",
+    "browser-check": "not-run"
+  },
+  "failedStage": "validate",
+  "diagnostics": [
+    {
+      "code": "composition/proper-crossing",
+      "severity": "error",
+      "message": "[composition/proper-crossing] showcase class relationships[1] id \"estadisticas_partida\" \"estadisticas\" -> \"partida\" crosses relationships[3] id \"pais_conexion\" \"pais\" -> \"conexion\" at [814.5, 223] (segments 1 and 0) — move the types so unrelated relationships use separate corridors.",
+      "subject": {
+        "diagramType": "class",
+        "collection": "relationships",
+        "index": 1,
+        "id": "estadisticas_partida",
+        "from": "estadisticas",
+        "to": "partida"
+      },
+      "evidence": {
+        "otherRelationship": {
+          "diagramType": "class",
+          "collection": "relationships",
+          "index": 3,
+          "id": "pais_conexion",
+          "from": "pais",
+          "to": "conexion"
+        },
+        "point": [
+          814.5,
+          223
+        ],
+        "segmentIndex": 1,
+        "otherSegmentIndex": 0
+      },
+      "supportedFixes": [
+        "move the types so unrelated relationships use separate corridors"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\class-clases-adivine-20261204-140117\\clases-adivine.finalize.json",
+    "summaryReceipt": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\class-clases-adivine-20261204-140117\\clases-adivine.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-04T17:03:15.083Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1940,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "nextAction": {
+    "action": "edit-in-place",
+    "candidate": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\class-clases-adivine-20261204-140117\\candidate.json",
+    "constraint": "Preserve unaffected semantics and geometry; apply each diagnostic's supportedFixes, or the fix its message names, and do not replace the whole candidate.",
+    "then": "finalize-once"
+  }
+}

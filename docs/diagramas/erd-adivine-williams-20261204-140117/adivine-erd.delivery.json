@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f551807b-f2de-461a-aa89-53a81fe0b006",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\erd-adivine-williams-20261204-140117\\candidate.json",
+  "output": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\erd-adivine-williams-20261204-140117\\adivine-erd.html",
+  "specification": {
+    "sha256": "353d41f574094c9abff86d59737186c9673b6cb4ef6a0b6b666fbe02025a00f8",
+    "bytes": 5655
+  },
+  "artifact": {
+    "sha256": "0c89cf8da887f74d4c100c2f1a43cb8e09cbaabe944a5f38c70f583417d7d5f1",
+    "bytes": 956180
+  }
+}

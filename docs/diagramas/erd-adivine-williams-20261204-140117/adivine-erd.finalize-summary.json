@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\erd-adivine-williams-20261204-140117\\candidate.json",
+    "sha256": "353d41f574094c9abff86d59737186c9673b6cb4ef6a0b6b666fbe02025a00f8",
+    "bytes": 5655
+  },
+  "artifact": {
+    "path": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\erd-adivine-williams-20261204-140117\\adivine-erd.html",
+    "sha256": "0c89cf8da887f74d4c100c2f1a43cb8e09cbaabe944a5f38c70f583417d7d5f1",
+    "bytes": 956180
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\erd-adivine-williams-20261204-140117\\adivine-erd.finalize.json",
+    "summaryReceipt": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\erd-adivine-williams-20261204-140117\\adivine-erd.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\asus\\Documents\\GitHub\\copia_eliminar\\.archify\\erd-adivine-williams-20261204-140117\\adivine-erd.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "eb06774abbc9a6cec6347ce683d2e4a0640bd6bc",
+    "count": 4
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-04T17:03:15.083Z",
+    "source": "network",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 7093,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

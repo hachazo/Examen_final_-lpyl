@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "diagram_type": "class",
+  "meta": {
+    "title": "Clases del proyecto «Adivine el número»",
+    "subtitle": "Ocho clases: todas las de dominio dependen de Conexion, que centraliza las consultas preparadas.",
+    "locale": "es",
+    "output": ".archify/class-clases-adivine-20261204-140117/clases-adivine.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/hachazo/copia_eliminar.git",
+      "provider": "github",
+      "revision": "eb06774abbc9a6cec6347ce683d2e4a0640bd6bc"
+    },
+    "views": [
+      {
+        "id": "juego",
+        "label": "Núcleo del juego",
+        "focus": ["partida", "intento", "conexion"],
+        "note": "Partida concentra la lógica y delega el registro de intentos en Intento."
+      },
+      {
+        "id": "cuentas",
+        "label": "Jugador y validación",
+        "focus": ["usuario", "pais", "validador"],
+        "note": "Registro y validación de los datos de entrada."
+      }
+    ]
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "types": [
+    {
+      "id": "validador",
+      "label": "Validador",
+      "kind": "class",
+      "sublabel": "Reglas de validación de la entrada, sin estado",
+      "row": 0,
+      "col": 0,
+      "methods": [
+        { "name": "nombreUsuario", "parameters": "valor: string", "returns": "?string", "visibility": "public", "static": true },
+        { "name": "clave", "parameters": "valor: string", "returns": "?string", "visibility": "public", "static": true },
+        { "name": "email", "parameters": "valor: string", "returns": "?string", "visibility": "public", "static": true },
+        { "name": "fechaNacimiento", "parameters": "valor: string", "returns": "?string", "visibility": "public", "static": true },
+        { "name": "pais", "parameters": "valor: mixed", "returns": "?string", "visibility": "public", "static": true },
+        { "name": "enteroPositivo", "parameters": "valor: mixed", "returns": "?string", "visibility": "public", "static": true }
+      ],
+      "sources": [
+        { "path": "clases/Validador.php", "line": 10, "end_line": 163, "label": "clase Validador" }
+      ]
+    },
+    {
+      "id": "estadisticas",
+      "label": "Estadisticas",
+      "kind": "class",
+      "sublabel": "Estadísticas personales por nivel",
+      "row": 0,
+      "col": 2,
+      "methods": [
+        { "name": "porUsuario", "parameters": "idUsuario: int", "returns": "array", "visibility": "public", "static": true }
+      ],
+      "sources": [
+        { "path": "clases/Estadisticas.php", "line": 13, "end_line": 75, "label": "clase Estadisticas" }
+      ]
+    },
+    {
+      "id": "pais",
+      "label": "Pais",
+      "kind": "class",
+      "sublabel": "Catálogo de países de residencia",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "private" },
+        { "name": "nombre", "type": "string", "visibility": "private" }
+      ],
+      "methods": [
+        { "name": "listar", "returns": "array", "visibility": "public", "static": true },
+        { "name": "buscarPorId", "parameters": "id: int", "returns": "?self", "visibility": "public", "static": true },
+        { "name": "existe", "parameters": "id: int", "returns": "bool", "visibility": "public", "static": true },
+        { "name": "getId", "returns": "int", "visibility": "public" },
+        { "name": "getNombre", "returns": "string", "visibility": "public" }
+      ],
+      "sources": [
+        { "path": "clases/Pais.php", "line": 9, "end_line": 68, "label": "clase Pais" }
+      ]
+    },
+    {
+      "id": "usuario",
+      "label": "Usuario",
+      "kind": "class",
+      "sublabel": "Jugador registrado; la clave se guarda con password_hash()",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        { "name": "id", "type": "int", "visibility": "private" },
+        { "name": "nombreUsuario", "type": "string", "visibility": "private" },
+        { "name": "email", "type": "string", "visibility": "private" },
+        { "name": "claveHash", "type": "string", "visibility": "private" },
+        { "name": "fechaNacimiento", "type": "string", "visibility": "private" },
+        { "name": "idPais", "type": "int", "visibility": "private" },
+        { "name": "fechaRegistro", "type": "string", "visibility": "private" }
+      ],
+      "methods": [
+        { "name": "registrar", "parameters": "datos: array", "returns": "int", "visibility": "public", "static": true },
+        { "name": "autenticar", "parameters": "nombreUsuario: string, clave: string", "returns": "?self", "visibility": "public", "static": true },
+        { "name": "buscarPorNombre", "parameters": "nombreUsuario: string", "returns": "?self", "visibility": "public", "static": true },
+        { "name": "existeNombre", "parameters": "nombreUsuario: string", "returns": "bool", "visibility": "public", "static": true },
+        { "name": "verificarClave", "parameters": "clave: string", "returns": "bool", "visibility": "public" }
+      ],
+      "sources": [
+        { "path": "clases/Usuario.php", "line": 9, "end_line": 194, "label": "clase Usuario" }
+      ]
+    },
+    {
+      "id": "conexion",
+      "label": "Conexion",
+      "kind": "class",
+      "sublabel": "Singleton con mysqli y consultas preparadas",
+      "row": 1,
+      "col": 1,
+      "methods": [
+        { "name": "db", "returns": "mysqli", "visibility": "public", "static": true },
+        { "name": "consultar", "parameters": "sql: string, tipos: string, params: array", "returns": "mysqli_stmt", "visibility": "public", "static": true },
+        { "name": "fila", "parameters": "sql: string, tipos: string, params: array", "returns": "?array", "visibility": "public", "static": true },
+        { "name": "todas", "parameters": "sql: string, tipos: string, params: array", "returns": "array", "visibility": "public", "static": true },
+        { "name": "valor", "parameters": "sql: string, tipos: string, params: array", "returns": "mixed", "visibility": "public", "static": true },
+        { "name": "ejecutar", "parameters": "sql: string, tipos: string, params: array", "returns": "bool", "visibility": "public", "static": true },
+        { "name": "ultimoId", "returns": "int", "visibility": "public", "static": true }
+      ],
+      "sources": [
+        { "path": "clases/Conexion.php", "line": 10, "end_line": 149, "label": "clase Conexion" }
+      ]
+    },
+    {
+      "id": "partida",
+      "label": "Partida",
+      "kind": "class",
+      "sublabel": "Toda la lógica del juego: X secreto, pistas, tiempo e interrupción",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        { "name": "MAX_INTENTOS", "type": "int = 12", "visibility": "public", "static": true },
+        { "name": "DIAS_VENCIMIENTO", "type": "int = 10", "visibility": "public", "static": true },
+        { "name": "idUsuario", "type": "int", "visibility": "private" },
+        { "name": "nivel", "type": "string", "visibility": "private" },
+        { "name": "numeroSecreto", "type": "int", "visibility": "private" },
+        { "name": "estado", "type": "string", "visibility": "private" },
+        { "name": "resultado", "type": "?string", "visibility": "private" },
+        { "name": "tiempoSegundos", "type": "int", "visibility": "private" }
+      ],
+      "methods": [
+        { "name": "crear", "parameters": "idUsuario: int, nivel: string", "returns": "self", "visibility": "public", "static": true },
+        { "name": "registrarIntento", "parameters": "numero: int", "returns": "array", "visibility": "public" },
+        { "name": "obtenerPistas", "returns": "array", "visibility": "public" },
+        { "name": "interrumpir", "returns": "void", "visibility": "public" },
+        { "name": "retomar", "returns": "void", "visibility": "public" },
+        { "name": "concluir", "returns": "void", "visibility": "public" },
+        { "name": "vencerVencidas", "parameters": "idUsuario: int", "returns": "int", "visibility": "public", "static": true }
+      ],
+      "sources": [
+        { "path": "clases/Partida.php", "line": 11, "end_line": 701, "label": "clase Partida" }
+      ]
+    },
+    {
+      "id": "ranking",
+      "label": "Ranking",
+      "kind": "class",
+      "sublabel": "Un puesto por jugador con su mejor tiempo en el nivel",
+      "row": 2,
+      "col": 0,
+      "methods": [
+        { "name": "porNivel", "parameters": "nivel: string, idUsuarioActual: int", "returns": "array", "visibility": "public", "static": true },
+        { "name": "puestoDe", "parameters": "idUsuario: int, nivel: string", "returns": "?int", "visibility": "public", "static": true }
+      ],
+      "sources": [
+        { "path": "clases/Ranking.php", "line": 10, "end_line": 78, "label": "clase Ranking" }
+      ]
+    },
+    {
+      "id": "intento",
+      "label": "Intento",
+      "kind": "class",
+      "sublabel": "Números arriesgados, en orden, por partida",
+      "row": 2,
+      "col": 1,
+      "attributes": [
+        { "name": "idPartida", "type": "int", "visibility": "private" },
+        { "name": "nroIntento", "type": "int", "visibility": "private" },
+        { "name": "numero", "type": "int", "visibility": "private" },
+        { "name": "fechaHora", "type": "string", "visibility": "private" }
+      ],
+      "methods": [
+        { "name": "listarPorPartida", "parameters": "idPartida: int", "returns": "array", "visibility": "public", "static": true },
+        { "name": "contarPorPartida", "parameters": "idPartida: int", "returns": "int", "visibility": "public", "static": true },
+        { "name": "numerosArriesgados", "parameters": "idPartida: int", "returns": "array", "visibility": "public", "static": true }
+      ],
+      "sources": [
+        { "path": "clases/Intento.php", "line": 10, "end_line": 106, "label": "clase Intento" }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "partida_intento",
+      "from": "partida",
+      "to": "intento",
+      "kind": "dependency",
+      "label": "cuenta y lista"
+    },
+    {
+      "id": "estadisticas_partida",
+      "from": "estadisticas",
+      "to": "partida",
+      "kind": "dependency",
+      "label": "lee NIVELES"
+    },
+    { "id": "usuario_conexion", "from": "usuario", "to": "conexion", "kind": "dependency" },
+    { "id": "pais_conexion", "from": "pais", "to": "conexion", "kind": "dependency" },
+    { "id": "partida_conexion", "from": "partida", "to": "conexion", "kind": "dependency" },
+    { "id": "intento_conexion", "from": "intento", "to": "conexion", "kind": "dependency" },
+    { "id": "ranking_conexion", "from": "ranking", "to": "conexion", "kind": "dependency" },
+    { "id": "estadisticas_conexion", "from": "estadisticas", "to": "conexion", "kind": "dependency" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Patrones usados",
+      "items": [
+        "Conexion, Usuario, Pais, Intento y Partida tienen constructor privado: se construyen desde sus métodos estáticos (factory desdeFila).",
+        "Validador, Ranking y Estadisticas son utilidades sin estado: todos sus métodos son estáticos.",
+        "La lógica del juego vive en Partida, no en las páginas PHP."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Lo que no se ve acá",
+      "items": [
+        "Validador lo usan las páginas y los endpoints AJAX, no otras clases, por eso queda sin flechas.",
+        "Las páginas (index, registro, jugar, resultado…) invocan estas clases; ese flujo está en el diagrama de recorrido del jugador."
+      ]
+    }
+  ]
+}

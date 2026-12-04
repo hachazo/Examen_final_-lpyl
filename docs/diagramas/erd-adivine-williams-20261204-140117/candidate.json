@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Esquema de la base de datos adivine_williams",
+    "subtitle": "Cuatro tablas: catálogo de países, jugadores, partidas e intentos.",
+    "locale": "es",
+    "output": ".archify/erd-adivine-williams-20261204-140117/adivine-erd.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/hachazo/copia_eliminar.git",
+      "provider": "github",
+      "revision": "eb06774abbc9a6cec6347ce683d2e4a0640bd6bc"
+    },
+    "views": [
+      {
+        "id": "registro",
+        "label": "Alta de jugador",
+        "focus": ["paises", "usuarios"],
+        "note": "El registro elige un país y escribe una fila en usuarios."
+      },
+      {
+        "id": "juego",
+        "label": "Partida e intentos",
+        "focus": ["partidas", "intentos", "usuarios"],
+        "note": "Una partida pertenece a un jugador y acumula hasta 12 intentos."
+      }
+    ]
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 72,
+    "gapY": 38
+  },
+  "entities": [
+    {
+      "id": "paises",
+      "label": "paises",
+      "tag": "catálogo",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        { "name": "id", "type": "INT UNSIGNED", "key": "pk" },
+        { "name": "nombre", "type": "VARCHAR(80)", "key": "uk" }
+      ],
+      "sources": [
+        { "path": "sql/adivine_williams.sql", "line": 27, "end_line": 34, "label": "CREATE TABLE paises" }
+      ]
+    },
+    {
+      "id": "usuarios",
+      "label": "usuarios",
+      "tag": "jugadores",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        { "name": "id", "type": "INT UNSIGNED", "key": "pk" },
+        { "name": "nombre_usuario", "type": "VARCHAR(30)", "key": "uk" },
+        { "name": "email", "type": "VARCHAR(120)" },
+        { "name": "clave_hash", "type": "VARCHAR(255)" },
+        { "name": "fecha_nacimiento", "type": "DATE" },
+        { "name": "id_pais", "type": "INT UNSIGNED", "key": "fk", "references": "paises.id" },
+        { "name": "fecha_registro", "type": "DATETIME" }
+      ],
+      "sources": [
+        { "path": "sql/adivine_williams.sql", "line": 39, "end_line": 57, "label": "CREATE TABLE usuarios" }
+      ]
+    },
+    {
+      "id": "partidas",
+      "label": "partidas",
+      "tag": "juego",
+      "row": 0,
+      "col": 2,
+      "attributes": [
+        { "name": "id", "type": "INT UNSIGNED", "key": "pk" },
+        { "name": "id_usuario", "type": "INT UNSIGNED", "key": "fk", "references": "usuarios.id" },
+        { "name": "nivel", "type": "ENUM(bajo,medio,alto)" },
+        { "name": "numero_secreto", "type": "INT UNSIGNED" },
+        { "name": "rango_menos", "type": "INT UNSIGNED" },
+        { "name": "rango_mas", "type": "INT UNSIGNED" },
+        { "name": "estado", "type": "ENUM(en_curso,interrumpida,finalizada,perdida)" },
+        { "name": "resultado", "type": "ENUM(acerto,no_acerto,vencida) NULL" },
+        { "name": "tiempo_segundos", "type": "INT UNSIGNED" },
+        { "name": "inicio_tramo", "type": "DATETIME NULL" },
+        { "name": "fecha_inicio", "type": "DATETIME" },
+        { "name": "fecha_ultima_actividad", "type": "DATETIME" },
+        { "name": "fecha_fin", "type": "DATETIME NULL" }
+      ],
+      "sources": [
+        { "path": "sql/adivine_williams.sql", "line": 71, "end_line": 94, "label": "CREATE TABLE partidas" }
+      ]
+    },
+    {
+      "id": "intentos",
+      "label": "intentos",
+      "tag": "juego",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        { "name": "id", "type": "INT UNSIGNED", "key": "pk" },
+        { "name": "id_partida", "type": "INT UNSIGNED", "key": "fk", "references": "partidas.id" },
+        { "name": "nro_intento", "type": "TINYINT UNSIGNED" },
+        { "name": "numero", "type": "INT UNSIGNED" },
+        { "name": "fecha_hora", "type": "DATETIME" }
+      ],
+      "sources": [
+        { "path": "sql/adivine_williams.sql", "line": 100, "end_line": 114, "label": "CREATE TABLE intentos" }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "usuario_pais",
+      "from": "usuarios",
+      "to": "paises",
+      "label": "residencia",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "partida_usuario",
+      "from": "partidas",
+      "to": "usuarios",
+      "label": "jugada por",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "intento_partida",
+      "from": "intentos",
+      "to": "partidas",
+      "label": "intentos de",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Claves",
+      "items": [
+        "id_pais, id_usuario e id_partida son las tres claves foráneas del esquema.",
+        "uk_intentos_partida_nro es única compuesta: la pareja (id_partida, nro_intento) no se repite, así el número de intento no tiene huecos.",
+        "nombre_usuario y nombre de país son únicos."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Borrado y actualización",
+      "items": [
+        "usuarios → paises: ON DELETE RESTRICT (no se borra un país con jugadores).",
+        "partidas → usuarios e intentos → partidas: ON DELETE CASCADE (borrar la partida limpia sus intentos)."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Cómo leer las bandas",
+      "items": [
+        "Catálogo: la tabla de países que alimenta el formulario de registro.",
+        "Jugadores: una fila por jugador, con la contraseña guardada como hash.",
+        "Juego: partidas y sus intentos; el estado y el tiempo de la partida se guardan en la base para poder retomarla."
+      ]
+    }
+  ]
+}
