@@ -1,11 +1,11 @@
 <?php
-//require_once __DIR__ . '/includes/inicializar.php';
 
+require_once __DIR__ . '/includes/inicializar.php';
 
 // Permite usar otra cuenta: borra la cookie del usuario recordado.
 
 $error = '';
-$recordado = "fef";
+$recordado = usuarioRecordado();
 $nombreUsuario = $recordado;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $titulo = 'Iniciar sesión';
 $subtitulo = 'Ingresá con tu nombre de usuario y tu contraseña para jugar.';
 
-//require_once __DIR__ . '/includes/cabecera.php';
+require_once __DIR__ . '/includes/cabecera.php';
 ?>
 
 <?php if (isset($_GET['despedida'])): ?>
@@ -107,4 +107,4 @@ $subtitulo = 'Ingresá con tu nombre de usuario y tu contraseña para jugar.';
     </form>
 </div>
 
-//<?php require_once __DIR__ . '/includes/pie.php'; ?>
+<?php require_once __DIR__ . '/includes/pie.php'; ?>
