@@ -3,6 +3,10 @@
 require_once __DIR__ . '/includes/inicializar.php';
 
 // Permite usar otra cuenta: borra la cookie del usuario recordado.
+if (isset($_GET['olvidar'])) {
+    borrarUsuarioRecordado();
+    redirigir('index.php');
+}
 
 $error = '';
 $recordado = usuarioRecordado();
