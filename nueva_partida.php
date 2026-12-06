@@ -3,8 +3,6 @@
 require_once __DIR__ . '/includes/control_sesion.php';
 
 $idUsuario = $usuarioActual['id'];
-
-// Solo puede haber una partida en curso por jugador.
 $partidaEnCurso = Partida::enCursoPorUsuario($idUsuario);
 $interrumpidas = Partida::contarInterrumpidas($idUsuario);
 $error = '';
@@ -40,25 +38,25 @@ require_once __DIR__ . '/includes/cabecera.php';
     <div class="tarjeta">
         <h2>Tenés una partida en curso</h2>
         <p>
-			La empezaste el <?= e(formatearFecha($partidaEnCurso->getFechaInicio())) ?> en el nivel
-        <strong><?= e($partidaEnCurso->getTextoNivel()) ?></strong>, con
-			<?= e(Intento::contarPorPartida($partidaEnCurso->getId())) ?> de
-			<?= e(Partida::MAX_INTENTOS) ?> intentos usados.
+            La empezaste el <?= e(formatearFecha($partidaEnCurso->getFechaInicio())) ?> en el nivel
+            <strong><?= e($partidaEnCurso->getTextoNivel()) ?></strong>, con
+            <?= e(Intento::contarPorPartida($partidaEnCurso->getId())) ?> de
+            <?= e(Partida::MAX_INTENTOS) ?> intentos usados.
         </p>
         <div class="acciones">
-        <a href="<?= e(url('jugar.php?partida=' . $partidaEnCurso->getId())) ?>" class="boton">
+            <a href="<?= e(url('jugar.php?partida=' . $partidaEnCurso->getId())) ?>" class="boton">
             Continuar esa partida
-        </a>
-        <a href="<?= e(url('inicio.php')) ?>" class="boton boton-secundario">Volver al inicio</a>
+            </a>
+            <a href="<?= e(url('inicio.php')) ?>" class="boton boton-secundario">Volver al inicio</a>
         </div>
     </div>
 <?php endif; ?>
 
 <?php if ($interrumpidas >= 3): ?>
     <div class="aviso aviso-info" role="alert">
-    Tenés <?= e($interrumpidas) ?> partidas interrumpidas, que es el máximo permitido.
-    Podés empezar esta partida, pero no vas a poder interrumpirla hasta que retomes
-    o concluyas alguna de las anteriores.
+        Tenés <?= e($interrumpidas) ?> partidas interrumpidas, que es el máximo permitido.
+     Podés empezar esta partida, pero no vas a poder interrumpirla hasta que retomes
+        o concluyas alguna de las anteriores.
     </div>
 <?php endif; ?>
 

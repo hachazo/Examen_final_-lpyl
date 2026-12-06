@@ -10,21 +10,15 @@
  */
 class Partida
 {
-    /** Cantidad de oportunidades por partida. */
     public const MAX_INTENTOS = 12;
-
-    /** Días que el jugador tiene para continuar o finalizar una partida interrumpida. */
     public const DIAS_VENCIMIENTO = 10;
-
-    /** Niveles de dificultad con el rango dentro del que se elige X. */
     public const NIVELES = [
         'bajo'  => ['minimo' => 1000,  'maximo' => 2999,  'texto' => 'Bajo'],
         'medio' => ['minimo' => 8500,  'maximo' => 11500, 'texto' => 'Medio'],
         'alto'  => ['minimo' => 15000, 'maximo' => 18000, 'texto' => 'Alto'],
     ];
-
-    /** Estados posibles de una partida. */
-    public const ESTADO_EN_CURSO = 'en_curso';
+    
+	public const ESTADO_EN_CURSO = 'en_curso';
     public const ESTADO_INTERRUMPIDA = 'interrumpida';
     public const ESTADO_FINALIZADA = 'finalizada';
     public const ESTADO_PERDIDA = 'perdida';
@@ -60,19 +54,12 @@ class Partida
         $this->fechaFin = $fila['fecha_fin'] !== null ? (string) $fila['fecha_fin'] : null;
     }
 
-    /**
-     * Construye la partida a partir de una fila de la tabla partidas.
-     *
-     * @param array<string, mixed> $fila
-     */
+    //Construye el objeto partida a partir de una fila de la tabla partidas.
     public static function desdeFila(array $fila): self
     {
         return new self($fila);
     }
 
-    /**
-     * Busca una partida por su identificador.
-     */
     public static function buscarPorId(int $id): ?self
     {
         $fila = Conexion::fila('SELECT * FROM partidas WHERE id = ?', 'i', [$id]);
@@ -81,10 +68,8 @@ class Partida
     }
 
     /**
-     * Lista las partidas que todavía no terminaron: las que están en curso y
-     * las interrumpidas. Son las que el jugador puede retomar o concluir.
-     *
-     * @return array<int, self>
+     * retomar partidas
+	 * "i" -->  el tipo de dato es integer
      */
     public static function pendientesPorUsuario(int $idUsuario): array
     {
@@ -92,8 +77,7 @@ class Partida
             "SELECT * FROM partidas
              WHERE id_usuario = ? AND estado IN ('en_curso', 'interrumpida')
              ORDER BY FIELD(estado, 'en_curso', 'interrumpida'), fecha_ultima_actividad DESC",
-            'i',
-            [$idUsuario]
+            'i', [$idUsuario]
         );
 
         $partidas = [];
@@ -104,9 +88,7 @@ class Partida
         return $partidas;
     }
 
-    /**
-     * Devuelve la última partida terminada del jugador (ganada, perdida o vencida).
-     */
+	// se usa el bienvenida.php para mostar la ultima partida jugada
     public static function ultimaTerminada(int $idUsuario): ?self
     {
         $fila = Conexion::fila(
@@ -114,34 +96,25 @@ class Partida
              WHERE id_usuario = ? AND estado IN ('finalizada', 'perdida')
              ORDER BY COALESCE(fecha_fin, fecha_ultima_actividad) DESC, id DESC
              LIMIT 1",
-            'i',
-            [$idUsuario]
+            'i', [$idUsuario]
         );
 
         return $fila === null ? null : new self($fila);
     }
 
-    /**
-     * Devuelve la partida que el jugador tiene en curso, si hay alguna.
-     * Solo puede haber una: así el jugador no se confunde entre partidas.
-     */
     public static function enCursoPorUsuario(int $idUsuario): ?self
     {
         $fila = Conexion::fila(
             "SELECT * FROM partidas
              WHERE id_usuario = ? AND estado = 'en_curso'
              ORDER BY fecha_inicio DESC LIMIT 1",
-            'i',
-            [$idUsuario]
+            'i', [$idUsuario]
         );
 
         return $fila === null ? null : new self($fila);
     }
 
-    /**
-     * Cuenta cuántas partidas tiene el jugador interrumpidas.
-     * El máximo permitido es 3.
-     */
+
     public static function contarInterrumpidas(int $idUsuario): int
     {
         return (int) Conexion::valor(
@@ -151,17 +124,11 @@ class Partida
         );
     }
 
-    /**
-     * Texto del nivel de dificultad (Bajo, Medio o Alto).
-     */
     public function getTextoNivel(): string
     {
         return self::NIVELES[$this->nivel]['texto'] ?? $this->nivel;
     }
 
-    /**
-     * Rango de números del nivel, para mostrarlo en la interfaz.
-     */
     public function getRangoNivel(): string
     {
         $nivel = self::NIVELES[$this->nivel] ?? null;
