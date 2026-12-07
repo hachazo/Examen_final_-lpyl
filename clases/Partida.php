@@ -63,7 +63,6 @@ class Partida
     public static function buscarPorId(int $id): ?self
     {
         $fila = Conexion::fila('SELECT * FROM partidas WHERE id = ?', 'i', [$id]);
-
         return $fila === null ? null : new self($fila);
     }
 
@@ -170,12 +169,7 @@ class Partida
         return $this->tiempoSegundos;
     }
 
-    /**
-     * Número secreto X.
-     *
-     * Solo se consulta cuando la partida ya terminó, para poder informarle al
-     * jugador cuál era el número. Durante la partida nunca sale del servidor.
-     */
+	//termina la partida
     public function getNumeroSecreto(): int
     {
         return $this->numeroSecreto;
@@ -196,29 +190,21 @@ class Partida
         return $this->fechaFin;
     }
 
-    /**
-     * Indica si la partida terminó con el jugador adivinando el número.
-     */
     public function gano(): bool
     {
         return $this->resultado === 'acerto';
     }
 
-    /**
-     * Indica si la partida todavía se puede jugar (está en curso o interrumpida).
-     */
+	// SI LA PARTIDA DE PUEDE CONTINUR true
     public function estaPendiente(): bool
-    {
-        return in_array($this->estado, [self::ESTADO_EN_CURSO, self::ESTADO_INTERRUMPIDA], true);
-    }
+	{
+    return match ($this->estado) {
+        self::ESTADO_EN_CURSO, self::ESTADO_INTERRUMPIDA => true,
+        default => false,
+		};
+	}
 
-    /**
-     * Suma al tiempo de partida el tramo que va desde el inicio del tramo
-     * actual hasta el momento indicado.
-     *
-     * El tiempo de una partida es "efectivo": suma los tramos realmente
-     * jugados y no cuenta los periodos en que estuvo interrumpida.
-     */
+    // inicioTramo --> cuando se inicio una partida
     private function acumularTiempoHasta(string $momento): void
     {
         if ($this->inicioTramo === null) {
@@ -257,12 +243,7 @@ class Partida
         );
     }
 
-    /**
-     * Concluye la partida sin adivinar el número.
-     *
-     * La partida queda terminada con resultado "no adivinó" y se cierra el
-     * tramo de juego para que el tiempo final sea correcto.
-     */
+	//termina la partida no adivinada
     public function concluir(): void
     {
         if (!$this->estaPendiente()) {
