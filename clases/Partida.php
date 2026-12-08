@@ -68,7 +68,7 @@ class Partida
 
     /**
      * retomar partidas
-	 * "i" -->  el tipo de dato es integer
+	 *
      */
     public static function pendientesPorUsuario(int $idUsuario): array
     {
@@ -265,14 +265,6 @@ class Partida
     // -----------------------------------------------------------------------
     //  Lógica de juego
     // -----------------------------------------------------------------------
-
-    /**
-     * Crea una partida nueva: genera en el servidor el número secreto X y los
-     * dos valores Y y Z de la primera pista.
-     *
-     * X se genera con random_int() y se guarda en la base: nunca se envía al
-     * navegador hasta que la partida termina.
-     */
     public static function crear(int $idUsuario, string $nivel): self
     {
         if (!isset(self::NIVELES[$nivel])) {
@@ -280,11 +272,7 @@ class Partida
         }
 
         $rango = self::NIVELES[$nivel];
-
-        // Número secreto X, dentro del rango del nivel elegido.
         $numeroSecreto = random_int($rango['minimo'], $rango['maximo']);
-
-        // Y y Z: números aleatorios distintos, mayores que 40 y menores que 80.
         $rangoMenos = random_int(41, 79);
         $rangoMas = random_int(41, 79);
 
@@ -298,8 +286,7 @@ class Partida
             'INSERT INTO partidas
                 (id_usuario, nivel, numero_secreto, rango_menos, rango_mas, estado,
                  resultado, tiempo_segundos, inicio_tramo, fecha_inicio, fecha_ultima_actividad)
-             VALUES (?, ?, ?, ?, ?, ?, NULL, 0, ?, ?, ?)',
-            'isiiissss',
+             VALUES (?, ?, ?, ?, ?, ?, NULL, 0, ?, ?, ?)','isiiissss',
             [
                 $idUsuario,
                 $nivel,
@@ -314,19 +301,14 @@ class Partida
         );
 
         $partida = self::buscarPorId(Conexion::ultimoId());
-
+		
         if ($partida === null) {
             throw new RuntimeException('No se pudo crear la partida.');
         }
-
         return $partida;
     }
 
-    /**
-     * Registra un intento del jugador y actualiza el estado de la partida.
-     *
-     * @return array<string, mixed> Estado actualizado de la partida.
-     */
+	//se registra un intento y se guarda el estado
     public function registrarIntento(int $numero): array
     {
         $ahora = date('Y-m-d H:i:s');
@@ -357,9 +339,6 @@ class Partida
         return $this->estadoJuego($acertaste);
     }
 
-    /**
-     * Interrumpe la partida: el reloj se pausa y se puede retomar más tarde.
-     */
     public function interrumpir(): void
     {
         if (!$this->estaPendiente()) {
@@ -367,18 +346,13 @@ class Partida
         }
 
         $ahora = date('Y-m-d H:i:s');
-
         $this->acumularTiempoHasta($ahora);
         $this->inicioTramo = null;
         $this->estado = self::ESTADO_INTERRUMPIDA;
         $this->fechaUltimaActividad = $ahora;
-
         $this->guardar();
     }
 
-    /**
-     * Retoma una partida interrumpida: el reloj vuelve a correr.
-     */
     public function retomar(): void
     {
         if ($this->estado !== self::ESTADO_INTERRUMPIDA) {
@@ -386,20 +360,16 @@ class Partida
         }
 
         $ahora = date('Y-m-d H:i:s');
-
         $this->estado = self::ESTADO_EN_CURSO;
         $this->inicioTramo = $ahora;
         $this->fechaUltimaActividad = $ahora;
-
         $this->guardar();
     }
 
     /**
-     * Prepara la partida para mostrar la pantalla de juego.
      *
      * Si estaba interrumpida, la retoma. Si estaba en curso, cierra el tramo
-     * anterior en el momento del último intento (el tiempo en que el jugador
-     * estuvo ausente no se cuenta) y abre un tramo nuevo.
+     * anterior en el momento del último intento y abre un tramo nuevo.
      */
     public function prepararParaJugar(): void
     {
@@ -424,12 +394,7 @@ class Partida
         }
     }
 
-    /**
-     * Indica si la partida pasó el plazo de 10 días sin actividad.
-     *
-     * El plazo se cuenta desde la última actividad registrada: el último
-     * intento, la interrupción o la reanudación.
-     */
+	// en este caso se toma la ultima actividad para ver si la partida esta vencida
     public function estaVencida(): bool
     {
         if (!$this->estaPendiente()) {
@@ -437,15 +402,10 @@ class Partida
         }
 
         $limite = strtotime($this->fechaUltimaActividad . ' +' . self::DIAS_VENCIMIENTO . ' days');
-
         return time() > $limite;
     }
 
-    /**
-     * Da por perdida una partida vencida: no se puede continuar ni finalizar.
-     *
-     * El tiempo de juego queda congelado con el valor que tenía.
-     */
+	// La partida que esta vencidad se da por perdida 
     public function vencer(): void
     {
         if (!$this->estaPendiente()) {
@@ -456,33 +416,21 @@ class Partida
         $this->resultado = 'vencida';
         $this->inicioTramo = null;
         // La partida terminó, en teoría, el día que venció el plazo.
-        $this->fechaFin = date(
-            'Y-m-d H:i:s',
-            strtotime($this->fechaUltimaActividad . ' +' . self::DIAS_VENCIMIENTO . ' days')
+        $this->fechaFin = date('Y-m-d H:i:s', strtotime($this->fechaUltimaActividad . ' +' . self::DIAS_VENCIMIENTO . ' days')
         );
 
         $this->guardar();
     }
-
-    /**
-     * Da por perdidas las partidas del jugador que pasaron los 10 días sin actividad.
-     *
-     * Se usa al iniciar sesión y al cargar la página inicial: no hace falta
-     * ninguna tarea programada.
-     *
-     * @return int Cantidad de partidas que se dieron por perdidas.
-     */
+	
+    //Cantidad de partidas que se dieron por perdidas.
     public static function vencerVencidas(int $idUsuario): int
     {
         $filas = Conexion::todas(
-            "SELECT * FROM partidas
-             WHERE id_usuario = ?
+            "SELECT * FROM partidas WHERE id_usuario = ?
                AND estado IN ('en_curso', 'interrumpida')
                AND DATE_ADD(fecha_ultima_actividad, INTERVAL " . self::DIAS_VENCIMIENTO . " DAY) < NOW()",
-            'i',
-            [$idUsuario]
+            'i',[$idUsuario]
         );
-
         $vencidas = 0;
 
         foreach ($filas as $fila) {
@@ -490,56 +438,33 @@ class Partida
             $partida->vencer();
             $vencidas++;
         }
-
         return $vencidas;
     }
 
-    /**
-     * Termina la partida con el resultado indicado.
-     */
     private function finalizar(string $resultado, string $momento): void
     {
         $this->estado = self::ESTADO_FINALIZADA;
         $this->resultado = $resultado;
         $this->fechaFin = $momento;
         $this->inicioTramo = null;
-
         $this->guardar();
     }
 
-    /**
-     * Cantidad de intentos que el jugador ya realizó.
-     */
     public function getIntentosRealizados(): int
     {
         return Intento::contarPorPartida($this->id);
     }
 
-    /**
-     * Cantidad de intentos que le quedan al jugador.
-     */
     public function getIntentosRestantes(): int
     {
         return max(0, self::MAX_INTENTOS - $this->getIntentosRealizados());
     }
 
-    /**
-     * Números arriesgados por el jugador, en orden.
-     *
-     * @return array<int, int>
-     */
     public function getNumerosArriesgados(): array
     {
         return Intento::numerosArriesgados($this->id);
     }
 
-    /**
-     * Cantidad de intentos fallados (los intentos que no acertaron el número).
-     *
-     * De acá sale el momento en que se entregan las pistas: la segunda aparece
-     * al fallar el 3.º intento, la tercera al fallar el 6.º y la cuarta al
-     * fallar el 9.º.
-     */
     private function getIntentosFallidos(): int
     {
         $total = $this->getIntentosRealizados();
@@ -552,20 +477,12 @@ class Partida
         return $total;
     }
 
-    /**
-     * Devuelve la lista de pistas que el jugador ya recibió.
-     *
-     * Las pistas se derivan del número secreto y de la cantidad de intentos
-     * fallados, por eso no hace falta guardarlas en la base.
-     *
-     * @return array<int, array{numero: int, titulo: string, texto: string}>
-     */
     public function obtenerPistas(): array
     {
         $fallidos = $this->getIntentosFallidos();
         $pistas = [];
 
-        // Primera pista: siempre está disponible, es el rango del número.
+        // Primera pista <----
         $pistas[] = [
             'numero' => 1,
             'titulo' => 'Rango del número',
@@ -573,7 +490,7 @@ class Partida
                 . ' y ' . ($this->numeroSecreto + $this->rangoMas) . '.',
         ];
 
-        // Segunda pista: divisibilidad por 2, 3, 5 y 7 (al fallar el 3.º intento).
+        // Segunda pista <----
         if ($fallidos >= 3) {
             $divisibilidad = [];
 
@@ -588,7 +505,7 @@ class Partida
             ];
         }
 
-        // Tercera pista: paridad de la cifra de las centenas y de las decenas.
+        // Tercera pista: <----
         if ($fallidos >= 6) {
             $centenas = intdiv($this->numeroSecreto, 100) % 10;
             $decenas = intdiv($this->numeroSecreto, 10) % 10;
@@ -601,7 +518,7 @@ class Partida
             ];
         }
 
-        // Cuarta pista: sumatoria de las cifras del número.
+        // Cuarta pista: <----
         if ($fallidos >= 9) {
             $suma = array_sum(str_split((string) $this->numeroSecreto));
 
@@ -615,19 +532,12 @@ class Partida
         return $pistas;
     }
 
-    /**
-     * Indica si una cifra es par o impar.
-     */
     private function paridad(int $cifra): string
     {
         return $cifra % 2 === 0 ? 'par' : 'impar';
     }
 
-    /**
-     * Estado de la partida tal como se lo muestra al jugador.
-     *
-     * @return array<string, mixed>
-     */
+    // Se usa en jugar.php se muestra al usuario el estado actual
     public function estadoJuego(bool $acertaste = false): array
     {
         $finalizada = ($this->estado === self::ESTADO_FINALIZADA);
@@ -641,7 +551,6 @@ class Partida
             'acertaste'           => $acertaste,
             'finalizada'          => $finalizada,
             'resultado'           => $this->resultado,
-            // El número secreto solo se revela cuando la partida terminó.
             'numero_secreto'      => $finalizada ? $this->numeroSecreto : null,
             'tiempo_segundos'     => $this->tiempoSegundos,
         ];

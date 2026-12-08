@@ -24,11 +24,6 @@ class Intento
         $this->fechaHora = $fechaHora;
     }
 
-    /**
-     * Lista los intentos de una partida, en orden.
-     *
-     * @return array<int, self>
-     */
     public static function listarPorPartida(int $idPartida): array
     {
         $filas = Conexion::todas(
@@ -51,9 +46,7 @@ class Intento
         return $intentos;
     }
 
-    /**
-     * Cantidad de intentos registrados en una partida.
-     */
+    // numeros de intentos en una partida
     public static function contarPorPartida(int $idPartida): int
     {
         return (int) Conexion::valor(
@@ -63,11 +56,7 @@ class Intento
         );
     }
 
-    /**
-     * Números arriesgados, en el orden en que se jugaron.
-     *
-     * @return array<int, int>
-     */
+    // Números arriesgados, en el orden en que se jugaron.
     public static function numerosArriesgados(int $idPartida): array
     {
         $numeros = [];
