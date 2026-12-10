@@ -1,9 +1,11 @@
 <?php
 
-//Endpoint AJAX: concluye una partida pendiente sin adivinar el número.
+//Endpoint AJAX: Termina una partida que no adivino el numero
+
 require_once __DIR__ . '/../includes/inicializar.php';
 
 header('Content-Type: application/json; charset=utf-8');
+
 
 function responder(array $datos): never
 {
