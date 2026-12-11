@@ -1,11 +1,4 @@
-/**
- * Formulario de registro: verificación de disponibilidad del nombre de usuario.
- *
- * Mientras el jugador escribe, se consulta al servidor (AJAX con fetch) para
- * avisarle si el nombre está disponible. La validación definitiva igual la
- * hace el servidor al enviar el formulario.
- */
-
+// Mientras el jugador escribe, se consulta al servidor (AJAX con fetch) para avisarle si el nombre de usuario está disponible
 document.addEventListener('DOMContentLoaded', function () {
     var campo = document.getElementById('nombre_usuario');
     var estado = document.getElementById('estado-usuario');

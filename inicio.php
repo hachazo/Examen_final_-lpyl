@@ -12,7 +12,6 @@ $subtitulo = 'Hola ' . $usuarioActual['nombre_usuario'] . ', ¿qué querés hace
 require_once __DIR__ . '/includes/cabecera.php';
 ?>
 
-<!-- 1. Nueva partida -->
 <div class="tarjeta">
     <h2>Nueva partida</h2>
     <p>
@@ -25,7 +24,6 @@ require_once __DIR__ . '/includes/cabecera.php';
     </div>
 </div>
 
-<!-- 2. Partidas pendientes -->
 <div class="tarjeta">
     <h2>Partidas pendientes</h2>
 
@@ -95,7 +93,6 @@ require_once __DIR__ . '/includes/cabecera.php';
     <?php endif; ?>
 </div>
 
-<!-- 3. Estadísticas personales -->
 <div class="tarjeta">
     <h2>Mis estadísticas</h2>
 

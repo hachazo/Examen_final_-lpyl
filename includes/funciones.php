@@ -2,29 +2,21 @@
 
 require_once __DIR__ . '/../config/config.php';
 
-/**
- * Funciones de ayuda usadas por las páginas y por los endpoints AJAX.
- */
+//Funciones de ayuda usadas por las páginas y por los endpoints AJAX.
 
-/**
- * Escapa un dato para mostrarlo en HTML y evitar XSS.
- */
+//Escapa un dato para mostrarlo en HTML y evitar XSS.
 function e(mixed $dato): string
 {
     return htmlspecialchars((string) $dato, ENT_QUOTES, 'UTF-8');
 }
 
-/**
- * le agrega el /adivine al principio de la ruta y evita que haya // seguidos.
- */
+
+// le agrega el /adivine al principio de la ruta y evita que haya // seguidos.
 function url(string $ruta = ''): string
 {
     return RUTA_BASE . '/' . ltrim($ruta, '/');
 }
 
-/**
- * Redirige a otra página de la aplicación y corta la ejecución.
- */
 function redirigir(string $ruta): never
 {
     header('Location: ' . url($ruta));
@@ -37,15 +29,11 @@ function urlActual(): string
 }
 
 //  Mensajes de una sola vez que se muestran en la página siguiente.
-
 function guardarMensaje(string $tipo, string $texto): void
 {
     $_SESSION['mensaje'] = ['tipo' => $tipo, 'texto' => $texto];
 }
 
-/**
- * @return array{tipo: string, texto: string}|null
- */
 function obtenerMensaje(): ?array
 {
     if (!isset($_SESSION['mensaje'])) {
@@ -74,9 +62,7 @@ function verificarCsrf(?string $token): bool
         && hash_equals($_SESSION['token_csrf'], $token);
 }
 
-/**
- * Muestra una fecha de la base (formato SQL) con el formato argentino.
- */
+
 function formatearFecha(?string $fecha): string
 {
     if ($fecha === null || $fecha === '') {
@@ -86,9 +72,7 @@ function formatearFecha(?string $fecha): string
     return date('d/m/Y H:i', strtotime($fecha));
 }
 
-/**
- * Muestra un tiempo en segundos como "3 min 25 s" (o "45 s" si es menos de un minuto).
- */
+//Muestra un tiempo en segundos como "3 min 25 s" (o "45 s" si es menos de un minuto).
 function formatearTiempo(int $segundos): string
 {
     if ($segundos < 60) {
@@ -102,7 +86,6 @@ function formatearTiempo(int $segundos): string
 }
 
 //  Cookie de "recordar usuario"
-
 function usuarioRecordado(): string
 {
     return isset($_COOKIE[COOKIE_USUARIO]) ? (string) $_COOKIE[COOKIE_USUARIO] : '';

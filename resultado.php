@@ -1,18 +1,9 @@
 <?php
 
-/**
- * Resultado de la partida.
- *
- * Informa el resultado del juego, el tiempo que duró y el número X cuando el
- * jugador no lo adivinó. Además muestra el ranking de los jugadores que
- * acertaron en el mismo nivel de dificultad.
- */
-
 require_once __DIR__ . '/includes/control_sesion.php';
 
 $idUsuario = $usuarioActual['id'];
 $idPartida = (int) ($_GET['partida'] ?? 0);
-
 $partida = Partida::buscarPorId($idPartida);
 
 if ($partida === null || $partida->getIdUsuario() !== $idUsuario) {

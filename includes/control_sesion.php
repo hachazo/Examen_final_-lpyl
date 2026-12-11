@@ -17,7 +17,6 @@ $usuarioActual = [
 // La verificación se hace al cargar cualquier página privada, así que no hace
 // falta ninguna tarea programada en el servidor.
 
-
 $partidasVencidas = Partida::vencerVencidas($usuarioActual['id']);
 if ($partidasVencidas > 0) {
     guardarMensaje(

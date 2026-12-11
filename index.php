@@ -26,12 +26,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($usuario === null) {
                 $error = 'El nombre de usuario o la contraseña no son correctos.';
-                // No se muestra en qué dato se equivocó, por seguridad.
                 $nombreUsuario = $recordado;
             } else {
-                // Se renueva el identificador de sesión para evitar el secuestro de sesión.
                 session_regenerate_id(true);
-
                 $_SESSION['usuario_id'] = $usuario->getId();
                 $_SESSION['usuario_nombre'] = $usuario->getNombreUsuario();
                 $_SESSION['token_csrf'] = bin2hex(random_bytes(32));
@@ -44,7 +41,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 // Se actualizan las partidas vencidas antes de mostrar la bienvenida.
                 Partida::vencerVencidas($usuario->getId());
-
                 redirigir('bienvenida.php');
             }
         }

@@ -1,6 +1,6 @@
 <?php
 
-// Encabezado común de todas las páginas: <head>, barra de navegación y
+// Encabezado común de todas las páginas
 require_once __DIR__ . '/inicializar.php';
 
 $titulo    = $titulo ?? NOMBRE_APP;

@@ -1,6 +1,5 @@
 <?php
 
-
 require_once __DIR__ . '/includes/control_sesion.php';
 
 $ultimaPartida = Partida::ultimaTerminada($usuarioActual['id']);

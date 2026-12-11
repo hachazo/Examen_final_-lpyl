@@ -12,7 +12,6 @@ require_once __DIR__ . '/includes/control_sesion.php';
 
 $idUsuario = $usuarioActual['id'];
 $idPartida = (int) ($_GET['partida'] ?? 0);
-
 $partida = Partida::buscarPorId($idPartida);
 
 if ($partida === null || $partida->getIdUsuario() !== $idUsuario) {
@@ -31,9 +30,7 @@ if ($partida->getEstado() === Partida::ESTADO_INTERRUMPIDA) {
     $otraEnCurso = Partida::enCursoPorUsuario($idUsuario);
 
     if ($otraEnCurso !== null) {
-        guardarMensaje(
-            'info',
-            'Ya tenés una partida en curso. Concluila o interrumpila antes de retomar esta.'
+        guardarMensaje('info','Ya tenés una partida en curso. Concluila o interrumpila antes de retomar esta.'
         );
         redirigir('inicio.php');
     }
@@ -41,7 +38,6 @@ if ($partida->getEstado() === Partida::ESTADO_INTERRUMPIDA) {
 
 // Prepara la partida: si estaba interrumpida la retoma y ajusta el reloj.
 $partida->prepararParaJugar();
-
 $estado = $partida->estadoJuego();
 
 $titulo = 'Partida nivel ' . $partida->getTextoNivel();
@@ -52,7 +48,6 @@ require_once __DIR__ . '/includes/cabecera.php';
 
 <div class="columnas-juego">
 
-    <!-- Panel izquierdo: los datos de la partida y el formulario de intento -->
     <div class="tarjeta">
         <h2>Tu partida</h2>
 
@@ -104,7 +99,7 @@ require_once __DIR__ . '/includes/cabecera.php';
         </p>
     </div>
 
-    <!-- Panel derecho: todas las pistas recibidas -->
+    <!-- Todas las pistas recibidas -->
     <div class="tarjeta">
         <h2>Pistas</h2>
         <ul class="lista-pistas" id="lista-pistas">
